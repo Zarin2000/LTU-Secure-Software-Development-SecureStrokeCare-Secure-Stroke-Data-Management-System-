@@ -1,10 +1,7 @@
 import os
-from pathlib import Path
+from dotenv import load_dotenv
 
-BASE_DIR = Path(__file__).resolve().parent
+load_dotenv()
 
-SECRET_KEY = os.environ.get("FLASK_SECRET_KEY", "zarin-change-me!")
-SQLITE_DB_PATH = BASE_DIR / "users.db"
-MONGO_URI = os.environ.get("MONGO_URI")
-MONGO_DB_NAME = "stroke_db"
-
+MONGO_URI = os.getenv("MONGO_URI")
+MONGO_DB_NAME = os.getenv("MONGO_DB_NAME")
