@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Admin Dashboard</h2>
+
+<ul class="list-group">
+    <li class="list-group-item">
+        <a href="{{ url_for('stroke.list_patients') }}">Manage Patients</a>
+    </li>
+
+    <li class="list-group-item">
+        <a href="{{ url_for('view_logs') }}">View Security Logs</a>
+    </li>
+
+    <li class="list-group-item">
+        <a href="{{ url_for('admin_users') }}">View Users</a>
+    </li>
+</ul>
+{% endblock %}

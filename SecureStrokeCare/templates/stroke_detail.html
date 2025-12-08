@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Patient {{ patient.id }} Details</h2>
+
+<table class="table table-striped">
+    {% for key, value in patient.items() %}
+        {% if key != '_id' %}
+        <tr>
+            <th>{{ key }}</th><td>{{ value }}</td>
+        </tr>
+        {% endif %}
+    {% endfor %}
+</table>
+
+{% if session.role == 'admin' %}
+<a class="btn btn-warning" href="{{ url_for('stroke.patient_edit', pid=patient.id) }}">Edit</a>
+{% endif %}
+
+{% endblock %}

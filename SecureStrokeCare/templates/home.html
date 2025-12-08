@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="text-center">
+    <h1>Welcome to SecureStrokeCare</h1>
+    <p class="lead mt-3">A secure system for managing stroke patient records with authentication, RBAC, and multi-database architecture.</p>
+
+    <a class="btn btn-primary mt-3" href="{{ url_for('auth.login') }}">Login</a>
+    <a class="btn btn-success mt-3" href="{{ url_for('auth.register') }}">Register</a>
+</div>
+{% endblock %}
