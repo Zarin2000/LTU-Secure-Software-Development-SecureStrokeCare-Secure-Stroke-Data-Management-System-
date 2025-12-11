@@ -32,7 +32,6 @@ def list_patients():
     sort_age = (request.args.get("sort_age") or "").strip()
     patients = find_patients(filters)
 
-    # optional sorting by age
     if sort_age == "asc":
         patients.sort(key=lambda p: p.get("age", 0))
     elif sort_age == "desc":
