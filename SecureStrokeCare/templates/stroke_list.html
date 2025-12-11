@@ -1,68 +1,119 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h2>Stroke Patients</h2>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Stroke Patients</h2>
+</div>
 
-<form method="GET" class="row mb-4">
-    <div class="col-md-3">
-        <label>Stroke?</label>
-        <select name="stroke" class="form-select">
-            <option value="">Any</option>
-            <option value="0">No Stroke</option>
-            <option value="1">Stroke</option>
-        </select>
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+        <form method="GET" class="row g-3 align-items-end">
+            <div class="col-md-3">
+                <label class="form-label">Stroke?</label>
+                <select name="stroke" class="form-select">
+                    <option value="">Any</option>
+                    <option value="0">No Stroke</option>
+                    <option value="1">Stroke</option>
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label">Gender</label>
+                <select name="gender" class="form-select">
+                    <option value="">Any</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label">Smoking Status</label>
+                <select name="smoking_status" class="form-select">
+                    <option value="">Any</option>
+                    <option value="formerly smoked">Formerly smoked</option>
+                    <option value="never smoked">Never smoked</option>
+                    <option value="smokes">Smokes</option>
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label">Sort by Age</label>
+                <select name="sort_age" class="form-select">
+                    <option value="">None</option>
+                    <option value="asc">Youngest first</option>
+                    <option value="desc">Oldest first</option>
+                </select>
+            </div>
+
+            <div class="col-12 d-flex justify-content-end mt-2">
+                <button class="btn btn-primary me-2">
+                    <i class="bi bi-funnel me-1"></i>Filter
+                </button>
+                <a class="btn btn-outline-secondary" href="{{ url_for('stroke.list_patients') }}">
+                    Clear
+                </a>
+            </div>
+        </form>
     </div>
+</div>
 
-    <div class="col-md-3">
-        <label>Gender</label>
-        <select name="gender" class="form-select">
-            <option value="">Any</option>
-            <option value="Male">Male</option>
-            <option value="Female">Female</option>
-        </select>
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <table class="table table-hover table-striped mb-0 align-middle">
+            <thead class="table-elegant">
+            <tr>
+                <th>ID</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Stroke</th>
+                <th>Hypertension</th>
+                <th>Heart Disease</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for p in patients %}
+            <tr>
+                <td>{{ p.id }}</td>
+                <td>{{ p.age }}</td>
+                <td>{{ p.gender }}</td>
+                <td>
+                    {% if p.stroke == 1 %}
+                    <span class="badge bg-danger-soft text-danger">
+                        <i class="bi bi-exclamation-circle me-1"></i>Stroke
+                    </span>
+                    {% else %}
+                    <span class="badge bg-success-soft text-success">
+                        <i class="bi bi-check-circle me-1"></i>No Stroke
+                    </span>
+                    {% endif %}
+                </td>
+                <td>{{ p.hypertension }}</td>
+                <td>{{ p.heart_disease }}</td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-outline-primary"
+                       href="{{ url_for('stroke.patient_detail', pid=p.id) }}">
+                        Details
+                    </a>
+                    {% if session.role == 'admin' %}
+                    <a class="btn btn-sm btn-outline-warning"
+                       href="{{ url_for('stroke.patient_edit', pid=p.id) }}">
+                        Edit
+                    </a>
+                    <form method="POST"
+                          action="{{ url_for('stroke.patient_delete', pid=p.id) }}"
+                          class="d-inline"
+                          onsubmit="return confirmAction('Delete this patient?');">
+                        <button class="btn btn-sm btn-outline-danger">
+                            Delete
+                        </button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
     </div>
-
-    <div class="col-md-3 mt-4">
-        <button class="btn btn-primary">Filter</button>
-    </div>
-</form>
-
-<table class="table table-bordered table-striped">
-    <thead>
-        <tr>
-            <th>ID</th><th>Gender</th><th>Age</th><th>BMI</th>
-            <th>Glucose</th><th>Stroke</th>
-            {% if session.role == 'admin' %}
-            <th>Actions</th>
-            {% endif %}
-        </tr>
-    </thead>
-
-    <tbody>
-        {% for p in patients %}
-        <tr>
-            <td><a href="{{ url_for('stroke.patient_detail', pid=p.id) }}">{{ p.id }}</a></td>
-            <td>{{ p.gender }}</td>
-            <td>{{ p.age }}</td>
-            <td>{{ p.bmi }}</td>
-            <td>{{ p.avg_glucose_level }}</td>
-            <td>{{ p.stroke }}</td>
-
-            {% if session.role == 'admin' %}
-            <td>
-                <a class="btn btn-sm btn-warning"
-                   href="{{ url_for('stroke.patient_edit', pid=p.id) }}">Edit</a>
-
-                <form method="POST"
-                      action="{{ url_for('stroke.patient_delete', pid=p.id) }}"
-                      style="display:inline;">
-                    <button class="btn btn-sm btn-danger">Delete</button>
-                </form>
-            </td>
-            {% endif %}
-        </tr>
-        {% endfor %}
-    </tbody>
-
-</table>
+</div>
 {% endblock %}

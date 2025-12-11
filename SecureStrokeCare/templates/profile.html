@@ -1,7 +1,15 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h2>My Profile</h2>
-<p><strong>Username:</strong> {{ session.get('username') }}</p>
-<p><strong>Role:</strong> {{ session.get('role') }}</p>
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h2 class="mb-3">Profile</h2>
+                <p><strong>Username:</strong> {{ session.username }}</p>
+                <p><strong>Role:</strong> {{ session.role }}</p>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}

@@ -1,0 +1,91 @@
+:root {
+    --primary: #1b4b82;
+    --primary-light: #3b6ca8;
+    --accent: #4ecdc4;
+    --bg-page: #f4f7fc;
+    --card-bg: #ffffff;
+    --danger-soft: #fde4e4;
+    --success-soft: #e3f8ee;
+    --primary-soft: #e0edf9;
+    --secondary-soft: #eceff4;
+}
+
+/* Page background */
+.bg-page {
+    background: radial-gradient(circle at top left, #e7f0ff 0, #f4f7fc 55%, #f9fbff 100%);
+}
+
+/* Navbar */
+.navbar-elegant {
+    background: linear-gradient(90deg, var(--primary), var(--primary-light));
+}
+
+.brand-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.btn-accent {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #003049;
+}
+.btn-accent:hover {
+    background-color: #3bb9b0;
+    border-color: #3bb9b0;
+    color: #002233;
+}
+
+/* Main layout */
+.hero-card {
+    background: radial-gradient(circle at top left, #ffffff 0, #f0f5ff 50%, #ffffff 100%);
+}
+.stats-card {
+    background: #ffffff;
+}
+
+.admin-tile {
+    border-radius: 12px;
+}
+
+/* Tables */
+.table-elegant {
+    background: linear-gradient(90deg, var(--primary), var(--primary-light));
+    color: #ffffff;
+}
+
+.badge.bg-danger-soft {
+    background-color: var(--danger-soft);
+}
+.badge.bg-success-soft {
+    background-color: var(--success-soft);
+}
+.badge.bg-primary-soft {
+    background-color: var(--primary-soft);
+}
+.badge.bg-secondary-soft {
+    background-color: var(--secondary-soft);
+}
+
+/* Auth cards */
+.auth-card {
+    border-radius: 16px;
+}
+
+/* Footer */
+.footer-elegant {
+    background: #0f2236;
+    color: #cbd5e1;
+}
+
+/* Logs table */
+.log-pre {
+    white-space: pre-wrap;
+    font-size: 0.75rem;
+    margin: 0;
+}

@@ -1,19 +1,58 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h2>Admin Dashboard</h2>
+<h2 class="mb-3">Admin Dashboard</h2>
 
-<ul class="list-group">
-    <li class="list-group-item">
-        <a href="{{ url_for('stroke.list_patients') }}">Manage Patients</a>
-    </li>
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm admin-tile">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="bi bi-people-fill text-primary me-2"></i>Patients
+                </h5>
+                <p class="text-muted small">
+                    View and manage all stroke patient records.
+                </p>
+                <a class="btn btn-outline-primary btn-sm"
+                   href="{{ url_for('stroke.list_patients') }}">
+                    Open patients
+                </a>
+            </div>
+        </div>
+    </div>
 
-    <li class="list-group-item">
-        <a href="{{ url_for('view_logs') }}">View Security Logs</a>
-    </li>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm admin-tile">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="bi bi-person-gear text-primary me-2"></i>Users
+                </h5>
+                <p class="text-muted small">
+                    Review registered users and their roles.
+                </p>
+                <a class="btn btn-outline-primary btn-sm"
+                   href="{{ url_for('admin.view_users') }}">
+                    Manage users
+                </a>
+            </div>
+        </div>
+    </div>
 
-    <li class="list-group-item">
-        <a href="{{ url_for('admin_users') }}">View Users</a>
-    </li>
-</ul>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm admin-tile">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="bi bi-file-earmark-lock2 text-primary me-2"></i>Security Logs
+                </h5>
+                <p class="text-muted small">
+                    Inspect audit trail for security and compliance.
+                </p>
+                <a class="btn btn-outline-primary btn-sm"
+                   href="{{ url_for('admin.view_logs') }}">
+                    View logs
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}

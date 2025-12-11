@@ -1,18 +1,35 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h2>Login</h2>
-<form method="POST">
-    <div class="mb-3">
-        <label>Username</label>
-        <input name="username" class="form-control" required>
-    </div>
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card border-0 shadow-lg auth-card">
+            <div class="card-body p-4">
+                <h2 class="mb-3 text-center">Sign In</h2>
+                <p class="text-muted text-center mb-4">
+                    Access secure stroke records with your credentials.
+                </p>
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Username</label>
+                        <input name="username" class="form-control" required>
+                    </div>
 
-    <div class="mb-3">
-        <label>Password</label>
-        <input name="password" type="password" class="form-control" required>
-    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <input name="password" type="password" class="form-control" required>
+                    </div>
 
-    <button class="btn btn-primary">Login</button>
-</form>
+                    <button class="btn btn-primary w-100 mt-2">
+                        <i class="bi bi-box-arrow-in-right me-1"></i>Login
+                    </button>
+                </form>
+                <div class="text-center mt-3 small">
+                    No account?
+                    <a href="{{ url_for('auth.register') }}">Register here</a>.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}

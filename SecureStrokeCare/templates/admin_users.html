@@ -1,23 +1,36 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h2>Registered Users</h2>
+<h2 class="mb-3">User Accounts</h2>
 
-<table class="table table-bordered">
-<thead>
-    <tr><th>ID</th><th>Username</th><th>Email</th><th>Role</th></tr>
-</thead>
-
-<tbody>
-{% for u in users %}
-<tr>
-    <td>{{ u.id }}</td>
-    <td>{{ u.username }}</td>
-    <td>{{ u.email }}</td>
-    <td>{{ u.role }}</td>
-</tr>
-{% endfor %}
-</tbody>
-</table>
-
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <table class="table table-striped mb-0 align-middle">
+            <thead class="table-elegant">
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Role</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for u in users %}
+            <tr>
+                <td>{{ u.id }}</td>
+                <td>{{ u.username }}</td>
+                <td>{{ u.email }}</td>
+                <td>
+                    {% if u.role == 'admin' %}
+                    <span class="badge bg-primary-soft text-primary">Admin</span>
+                    {% else %}
+                    <span class="badge bg-secondary-soft text-secondary">User</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
 {% endblock %}

@@ -1,11 +1,65 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="text-center">
-    <h1>Welcome to SecureStrokeCare</h1>
-    <p class="lead mt-3">A secure system for managing stroke patient records with authentication, RBAC, and multi-database architecture.</p>
+<div class="row align-items-center">
+    <div class="col-lg-7 mb-4 mb-lg-0">
+        <div class="hero-card card border-0 shadow-lg">
+            <div class="card-body p-4 p-lg-5">
+                <h1 class="hero-title mb-3">
+                    SecureStrokeCare
+                </h1>
+                <p class="lead text-muted mb-4">
+                    A secure, role-based stroke patient management system leveraging
+                    SQLite and MongoDB with strong authentication, audit logging,
+                    and modern healthcare UI.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    {% if not session.get('user_id') %}
+                    <a class="btn btn-primary btn-lg" href="{{ url_for('auth.login') }}">
+                        <i class="bi bi-box-arrow-in-right me-1"></i> Login
+                    </a>
+                    <a class="btn btn-outline-primary btn-lg" href="{{ url_for('auth.register') }}">
+                        <i class="bi bi-person-plus me-1"></i> Register
+                    </a>
+                    {% else %}
+                    <a class="btn btn-primary btn-lg" href="{{ url_for('stroke.list_patients') }}">
+                        <i class="bi bi-people-fill me-1"></i> View Patients
+                    </a>
+                    {% if session.get('role') == 'admin' %}
+                    <a class="btn btn-outline-primary btn-lg" href="{{ url_for('admin.dashboard') }}">
+                        <i class="bi bi-speedometer2 me-1"></i> Admin Dashboard
+                    </a>
+                    {% endif %}
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
 
-    <a class="btn btn-primary mt-3" href="{{ url_for('auth.login') }}">Login</a>
-    <a class="btn btn-success mt-3" href="{{ url_for('auth.register') }}">Register</a>
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm stats-card">
+            <div class="card-body">
+                <h5 class="card-title text-primary mb-3">Key Features</h5>
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-2">
+                        <i class="bi bi-shield-lock text-primary me-2"></i>
+                        Role-based access control for clinicians and admins
+                    </li>
+                    <li class="mb-2">
+                        <i class="bi bi-database-check text-primary me-2"></i>
+                        Dual database: SQLite (users) + MongoDB (stroke records)
+                    </li>
+                    <li class="mb-2">
+                        <i class="bi bi-clipboard-data text-primary me-2"></i>
+                        Secure logging of all critical operations
+                    </li>
+                    <li class="mb-2">
+                        <i class="bi bi-ui-checks-grid text-primary me-2"></i>
+                        Modern responsive healthcare dashboard UX
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
 </div>
 {% endblock %}
