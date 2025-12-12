@@ -1,5 +1,5 @@
 from typing import Any, Dict
-from db_mongo import insert_log
+from SecureStrokeCare.db_mongo import insert_log
 
 def _actor(username: str | None) -> str:
     return username or "anonymous"

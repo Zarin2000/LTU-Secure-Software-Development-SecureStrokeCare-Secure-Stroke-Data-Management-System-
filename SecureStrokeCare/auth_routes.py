@@ -4,9 +4,9 @@ Authentication and session management.
 
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session
 import bcrypt
-from db_sqlite import get_connection, get_user_by_username, create_user
-from decorators import login_required
-from security_logging import log_login_success, log_login_failed, log_logout
+from SecureStrokeCare.db_sqlite import get_connection, get_user_by_username, create_user
+from SecureStrokeCare.decorators import login_required
+from SecureStrokeCare.security_logging import log_login_success, log_login_failed, log_logout
 
 auth_bp = Blueprint("auth", __name__, url_prefix="/auth")
 

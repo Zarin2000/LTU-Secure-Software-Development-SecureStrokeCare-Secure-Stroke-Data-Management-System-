@@ -1,6 +1,6 @@
 import json
 from pathlib import Path
-from db_mongo import insert_stroke_records
+from SecureStrokeCare.db_mongo import insert_stroke_records
 
 BASE_DIR = Path(__file__).resolve().parent
 json_path = BASE_DIR / "clean_stroke_records.json"

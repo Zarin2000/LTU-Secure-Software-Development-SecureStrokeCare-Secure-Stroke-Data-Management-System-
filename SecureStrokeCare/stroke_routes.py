@@ -3,9 +3,9 @@ Routes for listing and managing stroke patients (MongoDB).
 """
 
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session
-from decorators import login_required, admin_required
-from db_mongo import find_patients, find_patient_by_id, update_patient, delete_patient
-from security_logging import (
+from SecureStrokeCare.decorators import login_required, admin_required
+from SecureStrokeCare.db_mongo import find_patients, find_patient_by_id, update_patient, delete_patient
+from SecureStrokeCare.security_logging import (
     log_patient_list_view,
     log_patient_view,
     log_patient_update,

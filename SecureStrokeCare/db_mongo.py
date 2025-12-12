@@ -1,7 +1,7 @@
 from typing import Any, Dict, List, Optional
 from datetime import datetime
 from pymongo import MongoClient
-from config import MONGO_URI, MONGO_DB_NAME
+from SecureStrokeCare.config import MONGO_URI, MONGO_DB_NAME
 
 if MONGO_URI is None:
     raise ValueError("MONGO_URI must be configured in .env")

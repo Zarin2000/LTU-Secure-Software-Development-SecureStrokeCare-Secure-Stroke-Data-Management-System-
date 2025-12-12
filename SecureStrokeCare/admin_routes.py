@@ -1,7 +1,7 @@
 from flask import Blueprint, render_template
-from decorators import admin_required
-from db_sqlite import get_connection
-from db_mongo import get_recent_logs
+from SecureStrokeCare.decorators import admin_required
+from SecureStrokeCare.db_sqlite import get_connection
+from SecureStrokeCare.db_mongo import get_recent_logs
 
 admin_bp = Blueprint("admin", __name__, url_prefix="/admin")
 
